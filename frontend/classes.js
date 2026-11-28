@@ -275,6 +275,14 @@
         const bActions = document.createElement("div");
         bActions.className = "batch-actions";
 
+        const openBtn = document.createElement("button");
+        openBtn.className = "btn btn-primary btn-sm";
+        openBtn.type = "button";
+        openBtn.textContent = "Open";
+        openBtn.addEventListener("click", function () {
+          if (window.EDU_BATCH && window.EDU_BATCH.openBatch) window.EDU_BATCH.openBatch(bRow.id);
+        });
+        
         const editBtn = document.createElement("button");
         editBtn.className = "btn btn-secondary btn-sm";
         editBtn.type = "button";
@@ -291,6 +299,7 @@
           toggleBatchArchive(bRow, bArcBtn);
         });
 
+        bActions.appendChild(openBtn);
         bActions.appendChild(editBtn);
         bActions.appendChild(bArcBtn);
         bCard.appendChild(bActions);
