@@ -687,6 +687,17 @@ const tg = $("toggleShowArchivedStudents");
 
 const nav = $("navStudents");
     if (nav) nav.addEventListener("click", loadAll);
+
+    // When the profile popup closes, refresh the list behind it (fee edit / payment changes)
+    const pm = $("profileModalOverlay");
+    if (pm && window.MutationObserver) {
+      let wasOpen = false;
+      new window.MutationObserver(function () {
+        const open = pm.classList.contains("open");
+        if (wasOpen && !open) loadAll();
+        wasOpen = open;
+      }).observe(pm, { attributes: true, attributeFilter: ["class"] });
+    }
   }
 
 bind();
